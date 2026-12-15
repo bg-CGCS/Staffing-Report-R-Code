@@ -44,7 +44,7 @@ set.year <- params$select_year
 full.year <- params$full_year_name
 
 source(
-  "Staffing Report Generator.R",
+  "Download_Staffing_Report_Corrected_Code.r",
   local = TRUE
 )
 ```
@@ -64,7 +64,6 @@ escape_tex <- function(x) {
 build_narratives <- function(sizex) {
   comparison_data <- chart.data.calc.fn(
     mean.median.calculations(
-      yearx = set.year,
       leaidx = select.leaid,
       districtx = select.district,
       statex = select.state,
@@ -91,7 +90,6 @@ narrative_100k <- build_narratives(100000)
 build_cgcs_narratives <- function() {
   comparison_data <- chart.data.calc.fn(
     CGCS.mean.median.calculations(
-      yearx = set.year,
       leaidx = select.leaid,
       districtx = select.district,
       statex = select.state
